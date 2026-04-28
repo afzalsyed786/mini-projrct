@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrices</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:sans-serif;
+ font-size:20px;
+}
+
+body{
+ background-color: rgb(174, 230, 230);
+ text-align:center;
+}
+
+h2{
+ margin:20px;
+}
+
+/* 🖥️ DESKTOP (UNCHANGED) */
+.button{
+ padding:15px 25px;
+ margin:10px;
+ font-size:20px;
+ border-radius:12px;
+ border:none;
+ background-color: rgba(26,151,209,0.7);
+ cursor:pointer;
+}
+
+.dim{
+ width:90px;
+ height:50px;
+ font-size:20px;
+ text-align:center;
+ margin:10px;
+ border-radius:10px;
+ border:1px solid #555;
+}
+
+.row{
+ margin-top:15px;
+}
+
+.bigbtn{
+ padding:15px 35px;
+ font-size:20px;
+ border-radius:12px;
+ border:none;
+ background-color:#1a97d1;
+ color:white;
+ cursor:pointer;
+ margin-top:15px;
+}
+
+.bigbtn:hover{
+ background-color:#0f7aa8;
+}
+
+.matrix input{
+ width:50px;
+ height:50px;
+ margin:5px;
+ text-align:center;
+ border-radius:8px;
+ border:1px solid #555;
+}
+
+#result .matrix input{
+ background-color:#e6f7ff;
+}
+
+.error{
+ color:red;
+ font-size:18px;
+ margin-top:10px;
+}
+
+/* 📱 MOBILE ONLY */
+@media (max-width:768px){
+
+ *{
+  font-size:16px;
+ }
+
+ .button{
+  width:90%;
+  font-size:16px;
+  padding:12px;
+ }
+
+ .dim{
+  width:70px;
+  height:40px;
+  font-size:16px;
+ }
+
+ .bigbtn{
+  width:90%;
+  font-size:18px;
+ }
+
+ .matrix{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+ }
+
+ .matrix input{
+  width:40px;
+  height:40px;
+  margin:3px;
+ }
+
+ h2{
+  font-size:20px;
+ }
+
+}
+</style>
+</head>
+
+<body>
+
+<h2>Select Operation</h2>
+
+<button class="button" onclick="setOp('add')">Addition</button>
+<button class="button" onclick="setOp('sub')">Subtraction</button>
+<button class="button" onclick="setOp('mul')">Multiplication</button>
+<button class="button" onclick="setOp('transpose')">Transpose</button>
+
+<div id="step2"></div>
+<div id="inputs"></div>
+<div id="result"></div>
+
+<script>
+
+let op="";
+
+function setOp(o){
+ op=o;
+ document.getElementById("inputs").innerHTML="";
+ document.getElementById("result").innerHTML="";
+
+ let html = `
+ <div class="row">
+ Rows A: <input id="r1" class="dim" oninput="validate()">
+ Cols A: <input id="c1" class="dim" oninput="validate()">
+ </div>
+ `;
+
+ if(op!=="transpose"){
+  html += `
+  <div class="row">
+  Rows B: <input id="r2" class="dim" oninput="validate()">
+  Cols B: <input id="c2" class="dim" oninput="validate()">
+  </div>
+  `;
+ }
+
+ html += `<div id="msg"></div><div id="nextBtn"></div>`;
+
+ document.getElementById("step2").innerHTML = html;
+}
+
+function validate(){
+
+ let r1=+document.getElementById("r1").value;
+ let c1=+document.getElementById("c1").value;
+
+ let msg="";
+ let valid=false;
+
+ if(op==="transpose"){
+  valid = (r1>0 && c1>0);
+  if(!valid) msg="❌ Enter valid size";
+ }
+
+ else{
+  let r2=+document.getElementById("r2").value;
+  let c2=+document.getElementById("c2").value;
+
+  if(r1>0 && c1>0 && r2>0 && c2>0){
+
+    if(op==="add" || op==="sub"){
+      valid = (r1===r2 && c1===c2);
+      if(!valid) msg="❌ Must be same size";
+    }
+
+    if(op==="mul"){
+      valid = (c1===r2);
+      if(!valid) msg="❌ Col(A) must = Row(B)";
+    }
+
+  } else{
+    msg="❌ Enter valid sizes";
+  }
+ }
+
+ document.getElementById("msg").innerHTML =
+   valid ? `<span style="color:green;">✔ Valid</span>`
+         : `<span class="error">${msg}</span>`;
+
+ document.getElementById("nextBtn").innerHTML =
+   valid ? `<button class="bigbtn" onclick="create()">Next</button>` : "";
+}
+
+function create(){
+
+ let r1=+document.getElementById("r1").value;
+ let c1=+document.getElementById("c1").value;
+
+ let r2=r1, c2=c1;
+
+ if(op!=="transpose"){
+  r2=+document.getElementById("r2").value;
+  c2=+document.getElementById("c2").value;
+ }
+
+ let html="<h3>Matrix A</h3><div class='matrix'>";
+
+ for(let i=0;i<r1;i++){
+  for(let j=0;j<c1;j++){
+    html+=`<input id="a${i}${j}">`;
+  }
+  html+="<br>";
+ }
+
+ html+="</div>";
+
+ if(op!=="transpose"){
+  html+="<h3>Matrix B</h3><div class='matrix'>";
+  for(let i=0;i<r2;i++){
+    for(let j=0;j<c2;j++){
+      html+=`<input id="b${i}${j}">`;
+    }
+    html+="<br>";
+  }
+  html+="</div>";
+ }
+
+ html+=`<button class="bigbtn" onclick="calc(${r1},${c1},${r2},${c2})">Calculate</button>`;
+
+ document.getElementById("inputs").innerHTML=html;
+}
+
+function val(id){
+ let v=document.getElementById(id).value;
+ if(v.includes('/')){
+  let p=v.split('/');
+  return parseFloat(p[0])/parseFloat(p[1]);
+ }
+ return parseFloat(v);
+}
+
+function showMatrix(mat){
+ let html="<div class='matrix'>";
+ for(let i=0;i<mat.length;i++){
+  for(let j=0;j<mat[0].length;j++){
+    html+=`<input value="${mat[i][j]}" readonly>`;
+  }
+  html+="<br>";
+ }
+ html+="</div>";
+ return html;
+}
+
+function calc(r1,c1,r2,c2){
+
+ let resHTML="";
+
+ if(op==="add" || op==="sub"){
+  let res=[];
+  for(let i=0;i<r1;i++){
+    res[i]=[];
+    for(let j=0;j<c1;j++){
+      let a=val(`a${i}${j}`);
+      let b=val(`b${i}${j}`);
+      res[i][j]= op==="add" ? a+b : a-b;
+    }
+  }
+  resHTML=showMatrix(res);
+}
+
+else if(op==="transpose"){
+ let res=[];
+ for(let j=0;j<c1;j++){
+  res[j]=[];
+  for(let i=0;i<r1;i++){
+    res[j][i]=val(`a${i}${j}`);
+  }
+ }
+ resHTML=showMatrix(res);
+}
+
+else if(op==="mul"){
+ let res=[];
+ for(let i=0;i<r1;i++){
+  res[i]=[];
+  for(let j=0;j<c2;j++){
+    let sum=0;
+    for(let k=0;k<c1;k++){
+      sum+=val(`a${i}${k}`)*val(`b${k}${j}`);
+    }
+    res[i][j]=sum;
+  }
+ }
+ resHTML=showMatrix(res);
+}
+
+document.getElementById("result").innerHTML=resHTML;
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,240 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volume</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+body{
+ height:100vh;
+ width:100vw;
+ background-color: rgba(255, 182, 193, 0.4);
+}
+
+/* 🖥️ DESKTOP (UNCHANGED) */
+.outer{
+ height:90vh;
+ width:70vw;
+ background-color: aliceblue;
+ border-radius:10px;
+ box-shadow:10px 10px 10px rgba(255,105,180,0.3);
+ margin:5vh auto;
+ padding-top:1vh;
+ overflow-y:auto;
+}
+
+.inner{
+ min-height:10vh;
+ height:auto;
+ width:60vw;
+ margin:2vh auto;
+ background-color: lightpink;
+ border-radius:10px;
+ font-size:4.5vh;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:1vh 2vw;
+ flex-wrap:wrap;
+}
+
+.input{
+ height:6vh;
+ width:7vw;
+ font-size:3vh;
+ text-align:center;
+ border-radius:10px;
+ border:none;
+ background-color:#ffffffaa;
+ margin-left:1vw;
+}
+
+#sub{
+ height:6vh;
+ width:30vw;
+ margin:2vh auto;
+ display:block;
+ font-size:4vh;
+ border-radius:10px;
+}
+
+#result{
+ min-height:15vh;
+ height:auto;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ padding:10px;
+}
+
+#result div{
+ margin:12px 0;
+ font-size:4vh;
+}
+
+.error{
+ color:red;
+}
+
+.success{
+ color:black;
+}
+
+/* 📱 MOBILE ONLY */
+@media (max-width:768px){
+
+ body{
+  height:auto;
+ }
+
+ .outer{
+  width:90vw;
+  height:auto;
+  margin:5vh auto;
+  padding:3vh 2vw;
+ }
+
+ .inner{
+  width:100%;
+  font-size:18px;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:10px;
+ }
+
+ .input{
+  width:70px;
+  height:40px;
+  font-size:16px;
+  margin:5px;
+ }
+
+ #sub{
+  width:80%;
+  font-size:18px;
+ }
+
+ #result div{
+  font-size:18px;
+ }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="outer">
+<form id="form1">
+
+<div class="inner">
+ Cube (a)
+ <input class="input" id="cube">
+</div>
+
+<div class="inner">
+ Cuboid (l , b , h)
+ <input class="input" id="l">
+ <input class="input" id="b">
+ <input class="input" id="h">
+</div>
+
+<div class="inner">
+ Sphere (r)
+ <input class="input" id="sphere">
+</div>
+
+<div class="inner">
+ Cylinder (r , h)
+ <input class="input" id="cr">
+ <input class="input" id="ch">
+</div>
+
+<div class="inner">
+ Cone (r , h)
+ <input class="input" id="coner">
+ <input class="input" id="coneh">
+</div>
+
+<input type="submit" id="sub" value="Calculate">
+
+<div class="inner" id="result"></div>
+
+</form>
+</div>
+
+<script>
+
+// fraction + decimal support
+function getValue(id){
+ let val = document.getElementById(id).value.trim();
+ if(!val) return null;
+
+ if(val.includes('/')){
+   let parts = val.split('/');
+   if(parts.length === 2){
+     return parseFloat(parts[0]) / parseFloat(parts[1]);
+   }
+ }
+ return parseFloat(val);
+}
+
+document.getElementById("form1").addEventListener("submit",(e)=>{
+ e.preventDefault();
+
+ let res = "";
+
+ let a = getValue("cube");
+ if(a !== null){
+   res += a > 0
+   ? `<div class="success">Cube: ${(a*a*a).toFixed(3)}</div>`
+   : `<div class="error">Invalid Cube</div>`;
+ }
+
+ let l = getValue("l");
+ let b = getValue("b");
+ let h = getValue("h");
+ if(l !== null && b !== null && h !== null){
+   res += (l>0 && b>0 && h>0)
+   ? `<div class="success">Cuboid: ${(l*b*h).toFixed(3)}</div>`
+   : `<div class="error">Invalid Cuboid</div>`;
+ }
+
+ let r1 = getValue("sphere");
+ if(r1 !== null){
+   res += r1 > 0
+   ? `<div class="success">Sphere: ${((4/3)*Math.PI*r1*r1*r1).toFixed(2)}</div>`
+   : `<div class="error">Invalid Sphere</div>`;
+ }
+
+ let cr = getValue("cr");
+ let ch = getValue("ch");
+ if(cr !== null && ch !== null){
+   res += (cr>0 && ch>0)
+   ? `<div class="success">Cylinder: ${(Math.PI*cr*cr*ch).toFixed(2)}</div>`
+   : `<div class="error">Invalid Cylinder</div>`;
+ }
+
+ let coner = getValue("coner");
+ let coneh = getValue("coneh");
+ if(coner !== null && coneh !== null){
+   res += (coner>0 && coneh>0)
+   ? `<div class="success">Cone: ${((1/3)*Math.PI*coner*coner*coneh).toFixed(2)}</div>`
+   : `<div class="error">Invalid Cone</div>`;
+ }
+
+ document.getElementById("result").innerHTML = res;
+});
+</script>
+
+</body>
+</html>

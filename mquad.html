@@ -1,0 +1,212 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>quadratic-equations</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+body{
+ height:100vh;
+ width:100vw;
+ background-color: rgba(241, 90, 212, 0.34);
+}
+
+/* 🖥️ DESKTOP (UNCHANGED) */
+.outer{
+ height:81vh;
+ width:70vw;
+ background-color: aliceblue;
+ border-radius:10px;
+ box-shadow:10px 10px 10px #e6136082;
+ margin-top:9.5vh;
+ margin-left:15vw;
+ padding-top:1px;
+}
+
+.inner{
+ height:10vh;
+ width:60vw;
+ margin-top:4vh;
+ margin-left:5vw;
+ background-color: rgb(241 32 107 / 58%);
+ box-shadow:5px 5px 5px #eb657d54;
+ border-radius:10px;
+ font-size:6vh;
+ position:relative;
+ padding-top:2vh;
+ text-indent:2vw;
+}
+
+.input{
+ height:8vh;
+ width:6vw;
+ position:absolute;
+ top:1vh;
+ right:2vw;
+ border:0;
+ font-size:6vh;
+ text-align:center;
+ border-radius:20px;
+ background-color:#f0f8ff9e;
+}
+
+#sub{
+ height:6vh;
+ width:30vw;
+ margin-left:20vw;
+ margin-top:3vh;
+ border-radius:10px;
+ font-size:5vh;
+}
+
+#mid, #roots{
+ margin-top:2vh;
+ text-align:center;
+}
+
+/* 📱 MOBILE ONLY (IMPROVED) */
+@media (max-width:768px){
+
+ body{
+  height:auto;
+ }
+
+ .outer{
+  width:92vw;
+  height:auto;
+  margin:5vh auto;
+  padding-bottom:3vh;
+ }
+
+ .inner{
+  width:100%;
+  height:auto;
+  font-size:18px;
+  padding:12px;
+  text-indent:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+ }
+
+ .input{
+  position:static;
+  width:120px;
+  height:45px;
+  font-size:18px;
+  margin-top:10px;
+ }
+
+ #sub{
+  width:85%;
+  font-size:18px;
+  margin:20px auto;
+ }
+
+ #mid, #roots{
+  font-size:18px;
+  padding:10px;
+ }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="outer">
+<form id="form1">
+
+<div class="inner">
+ Enter coefficient of x²
+ <input class="input" type="text" id="x2">
+</div>
+
+<div class="inner">
+ Enter coefficient of x
+ <input class="input" type="text" id="x">
+</div>
+
+<div class="inner">
+ Enter constant
+ <input class="input" type="text" id="c">
+</div>
+
+<input type="submit" id="sub" value="Calculate">
+
+<div class="inner" id="mid"></div>
+<div class="inner" id="roots"></div>
+
+</form>
+</div>
+
+<script>
+
+function getValue(id){
+ let val = document.getElementById(id).value.trim();
+ if(!val) return null;
+
+ if(val.includes('/')){
+   let parts = val.split('/');
+   if(parts.length === 2){
+     return parseFloat(parts[0]) / parseFloat(parts[1]);
+   }
+ }
+ return parseFloat(val);
+}
+
+document.getElementById("form1").addEventListener("submit",(e)=>{
+ e.preventDefault();
+
+ let a = getValue("x2");
+ let b = getValue("x");
+ let c = getValue("c");
+
+ let mid = document.getElementById("mid");
+ let roots = document.getElementById("roots");
+
+ if(a===null || b===null || c===null || isNaN(a) || isNaN(b) || isNaN(c)){
+  mid.innerText = "❌ Invalid Input";
+  roots.innerText = "";
+  return;
+ }
+
+ if(a === 0){
+  mid.innerText = "❌ Not a quadratic equation (a ≠ 0)";
+  roots.innerText = "";
+  return;
+ }
+
+ mid.innerText = `Equation: ${a}x² + ${b}x + ${c}`;
+
+ let k = (b*b) - (4*a*c);
+
+ if(k >= 0){
+  let r = Math.sqrt(k);
+  let r1 = ((-b)+r)/(2*a);
+  let r2 = ((-b)-r)/(2*a);
+
+  roots.innerText = `Roots: ${r1.toFixed(3)} , ${r2.toFixed(3)}`;
+ }
+ else{
+  let r = Math.sqrt(-k);
+  let real = (-b)/(2*a);
+  let imag = r/(2*a);
+
+  roots.innerText = `Roots: ${real.toFixed(2)} + ${imag.toFixed(2)}i , ${real.toFixed(2)} - ${imag.toFixed(2)}i`;
+ }
+
+});
+</script>
+
+</body>
+</html>

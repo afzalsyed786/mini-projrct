@@ -1,0 +1,124 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mini_project</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+body{
+ background-color: rgba(144, 144, 173, 0.671);
+ height:100vh;
+ width:100vw;
+}
+
+/* 🖥️ DESKTOP (UNCHANGED) */
+#ob{
+ height:80vh;
+ width:50vw;
+ margin-top:10vh;
+ margin-left:25vw;
+ box-shadow:10px 10px 20px rgba(0,0,0,0.603);
+ border-radius:10px;
+ background-color:aliceblue;
+ padding-top:10vh;
+ padding-left:5vw;
+}
+
+.in{
+ height:10%;
+ width:80%;
+ border:1px solid rgb(89,155,196);
+ background-color:rgb(174,230,230);
+ border-radius:5px;
+ margin-left:2.5vw;
+ margin-bottom:3vh;
+ margin-top:3vh;
+ font-size:40px;
+ text-align:center;
+ box-shadow:4px 4px 4px rgba(0,0,0,0.648);
+
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+a{
+ text-decoration:none;
+ color:black;
+}
+
+/* 📱 MOBILE ONLY */
+@media (max-width:768px){
+
+ body{
+  height:auto;
+ }
+
+ #ob{
+  width:90vw;
+  height:auto;
+  margin:5vh auto;
+  padding:5vh 3vw;
+ }
+
+ .in{
+  width:100%;
+  height:auto;
+  font-size:22px;
+  padding:15px;
+  margin:10px 0;
+ }
+
+}
+</style>
+</head>
+
+<body>
+
+<div id="ob">
+
+<a href="matrix.html" target="_blank">
+<div class="in">Matrices</div>
+</a>
+
+<a href="mquad.html" target="_blank">
+<div class="in" style="background-color:rgb(241 32 107 / 58%);">
+Quadratic Equations
+</div>
+</a>
+
+<a href="maera.html" target="_blank">
+<div class="in" style="background-color: lightgreen;">
+Area
+</div>
+</a>
+
+<a href="mperimeter.html" target="_blank">
+<div class="in" style="background-color: lightseagreen;">
+Perimeter
+</div>
+</a>
+
+<a href="mvolume.html" target="_blank">
+<div class="in" style="background-color: lightpink;">
+Volume
+</div>
+</a>
+
+<a href="mforumals.html" target="_blank">
+<div class="in" style="background-color: lightcoral;">
+Formulas
+</div>
+</a>
+
+</div>
+
+</body>
+</html>

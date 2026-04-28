@@ -1,0 +1,253 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Area</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+body{
+ height:100vh;
+ width:100vw;
+ background-color: rgba(144, 238, 144, 0.4);
+}
+
+/* 🖥️ DESKTOP (UNCHANGED) */
+.outer{
+ height:90vh;
+ width:70vw;
+ background-color: aliceblue;
+ border-radius:10px;
+ box-shadow:10px 10px 10px rgba(0,128,0,0.3);
+ margin:5vh auto;
+ padding-top:1vh;
+ overflow-y:auto;
+}
+
+.inner{
+ min-height:10vh;
+ height:auto;
+ width:60vw;
+ margin:2vh auto;
+ background-color: lightgreen;
+ border-radius:10px;
+ font-size:4.5vh;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:1vh 2vw;
+ flex-wrap:wrap;
+}
+
+.input{
+ height:6vh;
+ width:7vw;
+ font-size:3vh;
+ text-align:center;
+ border-radius:10px;
+ border:none;
+ background-color:#ffffffaa;
+ margin-left:1vw;
+}
+
+#sub{
+ height:6vh;
+ width:30vw;
+ margin:2vh auto;
+ display:block;
+ font-size:4vh;
+ border-radius:10px;
+}
+
+#result{
+ min-height:15vh;
+ height:auto;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ padding:10px;
+}
+
+#result div{
+ margin:12px 0;
+ font-size:4vh;
+}
+
+.error{
+ color:red;
+}
+
+.success{
+ color:black;
+}
+
+/* 📱 MOBILE FIX ONLY */
+@media (max-width:768px){
+
+ body{
+  height:auto;
+ }
+
+ .outer{
+  width:90vw;
+  height:auto;
+  margin:5vh auto;
+  padding:3vh 2vw;
+ }
+
+ .inner{
+  width:100%;
+  font-size:18px;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:10px;
+ }
+
+ .input{
+  width:70px;
+  height:40px;
+  font-size:16px;
+  margin:5px;
+ }
+
+ #sub{
+  width:80%;
+  font-size:18px;
+ }
+
+ #result div{
+  font-size:18px;
+ }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="outer">
+<form id="form1">
+
+<div class="inner">
+ Square (a)
+ <input class="input" id="sq">
+</div>
+
+<div class="inner">
+ Rectangle (l , b)
+ <input class="input" id="l">
+ <input class="input" id="b">
+</div>
+
+<div class="inner">
+ Circle (r)
+ <input class="input" id="r">
+</div>
+
+<div class="inner">
+ Triangle (b , h)
+ <input class="input" id="tb">
+ <input class="input" id="th">
+</div>
+
+<div class="inner">
+ Parallelogram (b , h)
+ <input class="input" id="pb">
+ <input class="input" id="ph">
+</div>
+
+<div class="inner">
+ Trapezium (a , b , h)
+ <input class="input" id="ta">
+ <input class="input" id="tb2">
+ <input class="input" id="th2">
+</div>
+
+<input type="submit" id="sub" value="Calculate">
+
+<div class="inner" id="result"></div>
+
+</form>
+</div>
+
+<script>
+// same JS (unchanged)
+
+function getValue(id){
+ let val = document.getElementById(id).value.trim();
+ if(!val) return null;
+
+ if(val.includes('/')){
+   let parts = val.split('/');
+   if(parts.length === 2){
+     return parseFloat(parts[0]) / parseFloat(parts[1]);
+   }
+ }
+ return parseFloat(val);
+}
+
+document.getElementById("form1").addEventListener("submit",(e)=>{
+ e.preventDefault();
+
+ let res = "";
+
+ let a = getValue("sq");
+ if(a !== null){
+   res += a > 0 ? `<div class="success">Square: ${a*a}</div>`
+                : `<div class="error">Invalid Square</div>`;
+ }
+
+ let l = getValue("l");
+ let b = getValue("b");
+ if(l !== null && b !== null){
+   res += (l > 0 && b > 0)
+     ? `<div class="success">Rectangle: ${l*b}</div>`
+     : `<div class="error">Invalid Rectangle</div>`;
+ }
+
+ let r = getValue("r");
+ if(r !== null){
+   res += r > 0
+     ? `<div class="success">Circle: ${(Math.PI*r*r).toFixed(2)}</div>`
+     : `<div class="error">Invalid Circle</div>`;
+ }
+
+ let tb = getValue("tb");
+ let th = getValue("th");
+ if(tb !== null && th !== null){
+   res += (tb > 0 && th > 0)
+     ? `<div class="success">Triangle: ${0.5*tb*th}</div>`
+     : `<div class="error">Invalid Triangle</div>`;
+ }
+
+ let pb = getValue("pb");
+ let ph = getValue("ph");
+ if(pb !== null && ph !== null){
+   res += (pb > 0 && ph > 0)
+     ? `<div class="success">Parallelogram: ${pb*ph}</div>`
+     : `<div class="error">Invalid Parallelogram</div>`;
+ }
+
+ let ta = getValue("ta");
+ let tb2 = getValue("tb2");
+ let th2 = getValue("th2");
+ if(ta !== null && tb2 !== null && th2 !== null){
+   res += (ta > 0 && tb2 > 0 && th2 > 0)
+     ? `<div class="success">Trapezium: ${((ta+tb2)/2)*th2}</div>`
+     : `<div class="error">Invalid Trapezium</div>`;
+ }
+
+ document.getElementById("result").innerHTML = res;
+});
+</script>
+
+</body>
+</html>
